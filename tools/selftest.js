@@ -77,6 +77,17 @@ function testarSql() {
   });
   ok('sql filtro "vazio ou zero"', vazio.sql.includes('(t1.`IdFiguraTributaria` IS NULL OR t1.`IdFiguraTributaria` = 0)'), vazio.sql);
 
+  const interna = buildSelect({
+    kind: 'mysql',
+    table: 'item',
+    schema: null,
+    select: [{ alias: 't0_Id', column: 'Id', table: null }],
+    filters: [],
+    joins: [{ alias: 't1', de: 't0', table: 'item_valor', left: 'Id', right: 'IdItem', inner: true }],
+    limit: 10,
+  });
+  ok('sql relacionamento INNER JOIN', interna.sql.includes('INNER JOIN `item_valor` AS t1'), interna.sql);
+
   const count = buildCount(spec);
   ok('sql count com join', count.sql.startsWith('SELECT COUNT(*)') && count.sql.includes('LEFT JOIN'));
 

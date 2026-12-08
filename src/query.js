@@ -79,7 +79,9 @@ function montarFrom(kind, spec) {
     const alvo = quoteTable(kind, j.schema, j.table);
     const esq = quoteIdent(kind, j.left);   // coluna da tabela "de"
     const dir = quoteIdent(kind, j.right);  // coluna da tabela nova
-    partes.push(`LEFT JOIN ${alvo} AS ${alias} ON ${alias}.${dir} = ${de}.${esq}`);
+    // INNER JOIN: descarta registros que nao existem na tabela relacionada
+    const tipo = j.inner ? 'INNER JOIN' : 'LEFT JOIN';
+    partes.push(`${tipo} ${alvo} AS ${alias} ON ${alias}.${dir} = ${de}.${esq}`);
     existentes.add(alias);
   });
 

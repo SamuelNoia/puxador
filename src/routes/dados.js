@@ -48,6 +48,7 @@ function montarSpec(cfg, body, limite) {
       table: j.tabela,
       left: j.esquerda,
       right: j.direita,
+      inner: Boolean(j.interna),
     }));
 
   const selecao = (Array.isArray(body.selecao) ? body.selecao : [])

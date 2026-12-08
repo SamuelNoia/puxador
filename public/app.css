@@ -448,6 +448,15 @@ table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .rel-linha .field { margin-bottom: 0; min-width: 0; }
 .rel-igual { text-align: center; font-weight: 600; color: var(--azul); padding-bottom: 8px; }
 
+/* opção de INNER JOIN no relacionamento */
+.rel-inner {
+  align-self: end;
+  padding-bottom: 8px;
+  max-width: 170px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
 .rel-saida {
   margin-top: 10px;
   padding-top: 10px;

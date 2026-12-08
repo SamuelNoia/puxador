@@ -874,6 +874,10 @@ function renderJuncoes() {
             <span>Coluna</span>
             ${comBusca(`<select data-papel="c2">${colunas2}</select>`, 'pesquisar coluna…')}
           </label>
+          <label class="field check rel-inner" title="só traz registros que também existem na Tabela 2 (INNER JOIN)">
+            <input type="checkbox" data-papel="inner" ${j.interna ? 'checked' : ''} />
+            <span>só quem tem nas duas</span>
+          </label>
         </div>
         ${falta}
         <div class="rel-saida">
@@ -989,6 +993,7 @@ function montarCorpo(extra = {}) {
       esquema: S.schema,
       esquerda: j.esquerda,
       direita: j.direita,
+      interna: Boolean(j.interna),
     }));
 
   const validos = new Set([principal?.alias || 't0', ...juncoes.map((j) => j.alias)]);
@@ -1462,6 +1467,7 @@ function ligarEventos() {
     }
     if (papel === 'c1') { j.esquerda = ev.target.value; renderJuncoes(); return; }
     if (papel === 'c2') { j.direita = ev.target.value; renderJuncoes(); return; }
+    if (papel === 'inner') { j.interna = ev.target.checked; renderJuncoes(); return; }
 
     if (papel === 't2') {
       const alvo = fontePorAlias(j.para);

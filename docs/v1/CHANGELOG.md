@@ -4,6 +4,16 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.9.6] — 2026-12-08
+
+### Adicionado
+
+- **Opção “só quem tem nas duas” no relacionamento (INNER JOIN)**: por padrão o relacionamento é
+  `LEFT JOIN`, que traz também os registros sem correspondência — e, num filtro “está vazio”, eles
+  aparecem como se o campo estivesse vazio. Marcando a caixa no card **3 · Relacionamentos**, a consulta
+  passa a usar `INNER JOIN` e só traz quem realmente tem linha na tabela relacionada.
+- Autoteste: **39 verificações** (nova checagem do SQL com `INNER JOIN`).
+
 ## [1.9.5] — 2026-12-08
 
 ### Alterado
