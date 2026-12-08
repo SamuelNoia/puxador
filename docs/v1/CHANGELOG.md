@@ -4,6 +4,16 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.9.5] — 2026-12-08
+
+### Alterado
+
+- **Lista de colunas do filtro agrupada por fonte**: cada tabela aparece como um grupo
+  (`Fonte 1 · item`, `Fonte 2 · item_valor`). Antes, com duas tabelas que têm `IdEmp`, era fácil filtrar
+  pela coluna errada — e a consulta voltava vazia sem explicar o motivo.
+- `npm run test:filtros` (`tools/test-filtros.mjs`): valida o agrupamento e garante que as duas colunas
+  de mesmo nome aparecem em grupos separados.
+
 ## [1.9.4] — 2026-12-08
 
 ### Adicionado

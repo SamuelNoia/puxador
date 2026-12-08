@@ -923,10 +923,26 @@ function inputValor(f, i, papel, valor, tipo) {
   return `<input type="text" data-i="${i}" data-papel="${papel}" value="${esc(valor ?? '')}" placeholder="valor" />`;
 }
 
+/**
+ * Opções de coluna para filtro/ordenação, agrupadas por fonte (optgroup).
+ * Com mais de uma tabela, `IdEmp` existe em várias — o grupo mostra de qual tabela é.
+ */
 function opcoesColunasFiltro(selecionado) {
-  return [...S.mapa.entries()]
-    .map(([chave, m]) => `<option value="${esc(chave)}" ${selecionado === chave ? 'selected' : ''}>${esc(S.fontes.length > 1 ? `${m.grupo} · ${m.coluna}` : m.coluna)}</option>`)
-    .join('');
+  const grupos = new Map();
+  for (const [chave, m] of S.mapa.entries()) {
+    const indice = S.fontes.findIndex((f) => f.alias === m.alias);
+    const rotulo = S.fontes.length > 1
+      ? `Fonte ${indice >= 0 ? indice + 1 : '?'} · ${m.grupo}`
+      : '';
+    if (!grupos.has(rotulo)) grupos.set(rotulo, []);
+    grupos.get(rotulo).push([chave, m]);
+  }
+  return [...grupos.entries()].map(([rotulo, itens]) => {
+    const opcoes = itens
+      .map(([chave, m]) => `<option value="${esc(chave)}" ${selecionado === chave ? 'selected' : ''}>${esc(S.fontes.length > 1 ? `${m.grupo} · ${m.coluna}` : m.coluna)}</option>`)
+      .join('');
+    return rotulo ? `<optgroup label="${esc(rotulo)}">${opcoes}</optgroup>` : opcoes;
+  }).join('');
 }
 
 function renderFiltros() {
