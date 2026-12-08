@@ -66,6 +66,17 @@ function testarSql() {
   ok('sql firebird: FIRST 10', fb.sql.startsWith('SELECT FIRST 10 '), fb.sql.slice(0, 40));
   ok('sql firebird: aspas duplas', fb.sql.includes('"fabricante"'));
 
+  const vazio = buildSelect({
+    kind: 'mysql',
+    table: 'item',
+    schema: null,
+    select: [{ alias: 't0_Id', column: 'Id', table: null }],
+    filters: [{ table: 't1', column: 'IdFiguraTributaria', op: 'vazio0' }],
+    joins: [{ alias: 't1', de: 't0', table: 'item_valor', left: 'Id', right: 'IdItem' }],
+    limit: 10,
+  });
+  ok('sql filtro "vazio ou zero"', vazio.sql.includes('(t1.`IdFiguraTributaria` IS NULL OR t1.`IdFiguraTributaria` = 0)'), vazio.sql);
+
   const count = buildCount(spec);
   ok('sql count com join', count.sql.startsWith('SELECT COUNT(*)') && count.sql.includes('LEFT JOIN'));
 

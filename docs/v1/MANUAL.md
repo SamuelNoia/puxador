@@ -161,7 +161,10 @@ colunas da outra tabela vazias.
 Clique em **+ filtro**. Cada linha tem coluna, operador e valor:
 
 `igual a`, `diferente de`, `contém`, `começa com`, `maior que`, `maior ou igual`, `menor que`,
-`menor ou igual`, **`entre (período)`**, `está vazio`, `não está vazio`.
+`menor ou igual`, **`entre (período)`**, `está vazio`, `está vazio ou zero`, `não está vazio`.
+
+Use **`está vazio ou zero`** quando o campo for um id numérico e o ERP puder gravar `0` em vez de nulo —
+é o caso, por exemplo, de `item_valor.IdFiguraTributaria` vazio.
 
 A lista de colunas inclui as colunas das tabelas relacionadas (aparecem como `fabricante · Descricao`).
 Com várias tabelas, dá para filtrar por qualquer uma delas.

@@ -901,7 +901,8 @@ function ehDataHora(tipo) {
 const OPERADORES_UI = [
   ['eq', 'igual a'], ['ne', 'diferente de'], ['like', 'contém'], ['starts', 'começa com'],
   ['gt', 'maior que'], ['gte', 'maior ou igual'], ['lt', 'menor que'], ['lte', 'menor ou igual'],
-  ['between', 'entre (período)'], ['null', 'está vazio'], ['notnull', 'não está vazio'],
+  ['between', 'entre (período)'], ['null', 'está vazio'], ['vazio0', 'está vazio ou zero'],
+  ['notnull', 'não está vazio'],
 ];
 
 function valorParaInput(valor, tipo) {
@@ -912,7 +913,7 @@ function valorParaInput(valor, tipo) {
 }
 
 function inputValor(f, i, papel, valor, tipo) {
-  if (['null', 'notnull'].includes(f.op)) return '';
+  if (['null', 'notnull', 'vazio0'].includes(f.op)) return '';
   if (ehDataHora(tipo)) {
     return `<input type="datetime-local" data-i="${i}" data-papel="${papel}" value="${esc(valorParaInput(valor, tipo))}" />`;
   }
@@ -998,7 +999,7 @@ function montarCorpo(extra = {}) {
   for (const f of S.filtros) {
     const m = S.mapa.get(f.key);
     if (!m || !validos.has(m.alias)) continue;
-    if (['null', 'notnull'].includes(f.op)) {
+    if (['null', 'notnull', 'vazio0'].includes(f.op)) {
       filtros.push({ table: m.alias, column: m.coluna, op: f.op });
       continue;
     }

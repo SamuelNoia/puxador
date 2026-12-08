@@ -4,6 +4,15 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.9.4] — 2026-12-08
+
+### Adicionado
+
+- **Operador de filtro “está vazio ou zero”**: gera `(coluna IS NULL OR coluna = 0)`. Serve para achar
+  cadastros em que o ERP grava `0` em vez de `NULL` — por exemplo produtos sem
+  `item_valor.IdFiguraTributaria`.
+- Autoteste: **38 verificações** (nova checagem do SQL gerado por esse operador).
+
 ## [1.9.3] — 2026-11-24
 
 ### Corrigido

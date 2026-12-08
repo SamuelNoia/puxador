@@ -102,6 +102,8 @@ function condicoes(kind, spec, addParam) {
 
     if (op === 'null') { where.push(`${col} IS NULL`); continue; }
     if (op === 'notnull') { where.push(`${col} IS NOT NULL`); continue; }
+    // "vazio ou zero": ids que o ERP grava como 0 em vez de nulo
+    if (op === 'vazio0') { where.push(`(${col} IS NULL OR ${col} = 0)`); continue; }
 
     if (op === 'in') {
       const lista = (Array.isArray(f.value) ? f.value : String(f.value ?? '').split(','))
